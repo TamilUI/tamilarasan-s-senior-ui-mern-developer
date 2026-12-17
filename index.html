@@ -14,6 +14,12 @@ html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font:17px/1.6 "Bricolage Grotesque",system-ui,sans-serif}
 .wrap{max-width:1060px;margin:auto;padding:0 20px}
 a{color:inherit}
+  .profile-photo {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 nav{display:flex;flex-wrap:wrap;gap:18px;align-items:center;padding:20px 0}
 nav strong{margin-right:auto}
@@ -89,7 +95,9 @@ form{max-width:none}
       <a class="btn" href="#contact">Get in touch</a>
     </div>
   </div>
-  <div class="avatar"><div class="ring"></div><div class="photo">TS<img src="photo.jpg" alt="Tamilarasan S" onerror="this.remove()"></div><span class="badge">7+ years in frontend</span></div>
+  <div class="avatar"><div class="ring"></div><div class="photo">TS<img src="photo.jpg"
+     alt="Tamilarasan profile photo"
+     class="profile-photo" onerror="this.remove()"></div><span class="badge">7+ years in frontend</span></div>
 </header>
 <div class="stats">
   <div><b>7+</b><span class="mute">years of experience</span></div>
