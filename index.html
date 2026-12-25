@@ -202,25 +202,6 @@ button[aria-pressed=true]{background:var(--accent);color:var(--on)}
 </footer>
 </main>
 
-<script>
-const band=document.getElementById('band');band.innerHTML+=band.innerHTML;
-const root=document.documentElement,btn=document.getElementById('theme');
-function set(d){root.classList.toggle('dark',d);btn.textContent=d?'Light mode':'Dark mode'}
-let saved=null;try{saved=localStorage.getItem('theme')}catch(e){}
-set(saved!=='light');
-btn.onclick=()=>{const d=!root.classList.contains('dark');set(d);try{localStorage.setItem('theme',d?'dark':'light')}catch(e){}};
-document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  document.querySelectorAll('[data-tech]').forEach(c=>c.hidden=b.dataset.f!=='all'&&!c.dataset.tech.split(' ').includes(b.dataset.f));
-});
-const roles=['Senior Frontend Developer','UI Developer','React.js Developer','AEM Frontend Engineer'],el=document.getElementById('type');
-let r=0,n=roles[0].length,step=-1;
-function type(){
-  n+=step;el.textContent=roles[r].slice(0,n);
-  let wait=step>0?90:45;
-  if(n===roles[r].length){step=-1;wait=1600}
-
-<section>
   <h2>Education</h2>
   <article class="card"><h3>Master of Computer Applications (MCA)</h3><p>KIT Engineering College, Coimbatore</p><p class="mute">2015</p></article>
   <article class="card" style="margin-top:14px"><h3>B.Sc. Information Technology</h3><p>NMC College, Rajendrapuram</p><p class="mute">2013</p></article>
@@ -251,30 +232,60 @@ function type(){
 </main>
 
 <script>
-const band=document.getElementById('band');band.innerHTML+=band.innerHTML;
-const root=document.documentElement,btn=document.getElementById('theme');
-function set(d){root.classList.toggle('dark',d);btn.textContent=d?'Light mode':'Dark mode'}
-let saved=null;try{saved=localStorage.getItem('theme')}catch(e){}
-set(saved!=='light');
-btn.onclick=()=>{const d=!root.classList.contains('dark');set(d);try{localStorage.setItem('theme',d?'dark':'light')}catch(e){}};
-document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  document.querySelectorAll('[data-tech]').forEach(c=>c.hidden=b.dataset.f!=='all'&&!c.dataset.tech.split(' ').includes(b.dataset.f));
-});
-const roles=['Senior Frontend Developer','UI Developer','React.js Developer','AEM Frontend Engineer'],el=document.getElementById('type');
-let r=0,n=roles[0].length,step=-1;
-function type(){
-  n+=step;el.textContent=roles[r].slice(0,n);
-  let wait=step>0?90:45;
-  if(n===roles[r].length){step=-1;wait=1600}
-  else if(n===0){step=1;r=(r+1)%roles.length}
-  setTimeout(type,wait);
+// 1. Marquee Band Loop
+const band = document.getElementById('band');
+if (band) band.innerHTML += band.innerHTML;
+
+// 2. Dark / Light Mode Toggle
+const root = document.documentElement, btn = document.getElementById('theme');
+function setTheme(d) {
+  root.classList.toggle('dark', d);
+  if (btn) btn.textContent = d ? 'Light mode' : 'Dark mode';
 }
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(type,1600);
-document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  document.querySelectorAll('[data-p]').forEach(x=>x.hidden=x.dataset.p!==b.dataset.t);
+let saved = null;
+try { saved = localStorage.getItem('theme'); } catch (e) {}
+setTheme(saved !== 'light');
+if (btn) {
+  btn.onclick = () => {
+    const d = !root.classList.contains('dark');
+    setTheme(d);
+    try { localStorage.setItem('theme', d ? 'dark' : 'light'); } catch (e) {}
+  };
+}
+
+// 3. Skills Tabs Control
+document.querySelectorAll('[data-t]').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('[data-t]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    document.querySelectorAll('[data-p]').forEach(x => x.hidden = x.dataset.p !== b.dataset.t);
+  };
 });
+
+// 4. Projects Filter Control
+document.querySelectorAll('[data-f]').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    document.querySelectorAll('[data-tech]').forEach(c => {
+      c.hidden = b.dataset.f !== 'all' && !c.dataset.tech.split(' ').includes(b.dataset.f);
+    });
+  };
+});
+
+// 5. Typing Animation
+const roles = ['Senior Frontend Developer', 'UI Developer', 'React.js Developer', 'AEM Frontend Engineer'];
+const el = document.getElementById('type');
+if (el && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let r = 0, n = roles[0].length, step = -1;
+  function type() {
+    n += step;
+    el.textContent = roles[r].slice(0, n);
+    let wait = step > 0 ? 90 : 45;
+    if (n === roles[r].length) { step = -1; wait = 1600; }
+    else if (n === 0) { step = 1; r = (r + 1) % roles.length; }
+    setTimeout(type, wait);
+  }
+  setTimeout(type, 1600);
+}
 </script>
 </body>
 </html>
